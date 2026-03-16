@@ -11,15 +11,30 @@ from drill_functions import clean_column, compute_revenue
 
 
 def test_clean_column():
-    # TODO: Create a pd.Series with at least one NaN value
-    # TODO: Call clean_column() on it
-    # TODO: Assert no NaN values remain in the result
-    # TODO: Assert the NaN was filled with the correct median value
-    pass
+    # Create a Series with NaN
+    data = pd.Series([10, 20, np.nan, 40])
+
+    # Call the function
+    cleaned = clean_column(data)
+
+    # Assert no NaN values remain
+    assert cleaned.isna().sum() == 0
+
+    # Assert the NaN was filled with the median
+    expected_median = data.median()
+    assert cleaned.iloc[2] == expected_median
 
 
 def test_compute_revenue():
-    # TODO: Create two small pd.Series (quantity and price)
-    # TODO: Call compute_revenue() on them
-    # TODO: Assert the result matches the expected element-wise product
-    pass
+    # Create quantity and price Series
+    quantity = pd.Series([2, 3, 4])
+    price = pd.Series([10, 20, 30])
+
+    # Call the function
+    revenue = compute_revenue(quantity, price)
+
+    # Expected result
+    expected = pd.Series([20, 60, 120])
+
+    # Assert equality
+    assert revenue.equals(expected)
